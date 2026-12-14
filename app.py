@@ -51,6 +51,9 @@ def chuyen_lop(ma_sv, lop_cu, lop_moi):
     if ma_sv not in lop_cu_obj["ds_sv"]:
         return False
 
+    if ma_sv in lop_moi_obj["ds_sv"]:
+        return False
+
     if len(lop_moi_obj["ds_sv"]) >= lop_moi_obj["si_so"]:
         return False
 
