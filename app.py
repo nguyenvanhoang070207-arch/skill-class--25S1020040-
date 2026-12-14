@@ -33,7 +33,33 @@ def xem_lop():
     print("Tổng học phí đã thu:", tong_hoc_phi)
 
     return tong_hoc_phi
-def chuyen_lop(ma_sv, lop_cu, lop_moi): 
-    pass 
+
+def chuyen_lop(ma_sv, lop_cu, lop_moi):
+    lop_cu_obj = None
+    lop_moi_obj = None
+
+    for item in lop:
+        if item["ma"] == lop_cu:
+            lop_cu_obj = item
+
+        if item["ma"] == lop_moi:
+            lop_moi_obj = item
+
+    if lop_cu_obj is None or lop_moi_obj is None:
+        return False
+
+    if ma_sv not in lop_cu_obj["ds_sv"]:
+        return False
+
+    if ma_sv in lop_moi_obj["ds_sv"]:
+        return False
+
+    if len(lop_moi_obj["ds_sv"]) >= lop_moi_obj["si_so"]:
+        return False
+
+    lop_cu_obj["ds_sv"].remove(ma_sv)
+    lop_moi_obj["ds_sv"].append(ma_sv)
+
+    return True
 if __name__ == "__main__": 
     print("Đăng ký lớp kỹ năng") 
