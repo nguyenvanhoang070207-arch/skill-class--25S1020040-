@@ -17,8 +17,20 @@ def dang_ky(ma_lop, ma_sv):
             return True
 
     return False 
-def xem_lop(): 
-    pass 
+def xem_lop():
+    tong_sv = 0
+
+    for item in lop:
+        so_sv = len(item["ds_sv"])
+
+        print("Mã lớp:", item["ma"])
+        print("Tên lớp:", item["ten"])
+        print("Số sinh viên:", so_sv)
+        print("Sĩ số:", item["si_so"])
+
+        tong_sv += so_sv
+
+    return tong_sv * HOC_PHI
 def chuyen_lop(ma_sv, lop_cu, lop_moi): 
     pass 
 if __name__ == "__main__": 
