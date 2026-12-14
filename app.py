@@ -61,5 +61,21 @@ def chuyen_lop(ma_sv, lop_cu, lop_moi):
     lop_moi_obj["ds_sv"].append(ma_sv)
 
     return True
-if __name__ == "__main__": 
-    print("Đăng ký lớp kỹ năng") 
+if __name__ == "__main__":
+    print("===== KIỂM THỬ ĐĂNG KÝ LỚP =====")
+
+    print("Đăng ký SV01 vào L01:", dang_ky("L01", "SV01"))
+    print("Đăng ký SV02 vào L01:", dang_ky("L01", "SV02"))
+    print("Đăng ký trùng SV01:", dang_ky("L01", "SV01"))
+    print("Đăng ký khi lớp đầy:", dang_ky("L01", "SV03"))
+
+    print("\n===== KIỂM THỬ CHUYỂN LỚP =====")
+
+    print("Chuyển SV01 từ L01 sang L02:",
+          chuyen_lop("SV01", "L01", "L02"))
+
+    print("Chuyển sinh viên không tồn tại:",
+          chuyen_lop("SV99", "L01", "L02"))
+
+    print("\n===== KIỂM TRA DANH SÁCH LỚP =====")
+    xem_lop()
